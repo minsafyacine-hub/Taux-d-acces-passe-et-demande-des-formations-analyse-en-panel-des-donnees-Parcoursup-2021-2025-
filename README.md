@@ -74,6 +74,17 @@ Je retire les lignes sans `tx_acces1` et nomme ce sous-ensemble `panel` : il con
 ### Variation du taux d’accès au sein d’une formation
  
 Je calcule pour chaque formation l’écart-type de son taux d’accès au fil des années. Sur 14 708 formations, cet écart-type vaut en moyenne 9,51 points (dispersion entre formations : 7,45).
+
+| Statistique | Écart-type du taux d’accès (points) |
+|---|---|
+| Nombre de formations | 14 708 |
+| Moyenne | 9,51 |
+| Écart-type | 7,45 |
+| Minimum | 0,00 |
+| 1er quartile (25 %) | 4,04 |
+| Médiane (50 %) | 8,11 |
+| 3e quartile (75 %) | 13,44 |
+| Maximum | 70,71 |
  
 ![Distribution de l’écart-type intra-formation du taux d’accès](Figure_1.png)
  
@@ -89,34 +100,44 @@ où `α_i` est l’effet fixe formation et `δ_t` l’effet fixe année. Les err
  
 ## Résultats
  
-| Variable | Coefficient | Erreur-type | t-stat |
-|---|---|---|---|
-| `tx_acces1` | 0,0021 | 0,0002 | [À compléter] |
-| `log_capa` | 0,2751 | 0,0254 | 10,812 |
+| Parameter Estimates | Parameter | Std. Err. | T-stat | P-value | Lower CI | Upper CI |
+|---|---|---|---|---|---|---|
+| tx_acces1 | 0.0021 | 0.0002 | 9.1002 | 0.0000 | 0.0016 | 0.0025 |
+| log_capa | 0.2751 | 0.0254 | 10.812 | 0.0000 | 0.2252 | 0.3249 |
  
 - **Taux d’accès en n-1 :** une hausse de 1 point est associée à une hausse d’environ 0,21 % des vœux. Le coefficient est statistiquement significatif au seuil de 5 %.
 - **Capacité :** une hausse de 1 % des places est associée à une hausse d’environ 0,275 % des vœux, significative au seuil de 5 %.
  
-| Indicateur | Valeur |
-|---|---|
-| Observations | 52 526 |
-| Formations | 14 688 (1 à 4 années chacune, 3,58 en moyenne) |
-| Années estimées | 2022, 2023, 2024, 2025 |
-| R² (après retrait des effets fixes) | 0,0203 |
-| R² within | 0,0164 |
-| R² between | 0,323 |
-| R² overall | 0,3227 |
-| F-test / F-test robuste (p-value 0,0000) | 392,93 / 99,408 |
-| F-test de poolabilité, F(14690, 37833) | 28,680 (p-value 0,0000) |
+| PanelOLS Estimation Summary | | | |
+|---|---|---|---|
+| Dep. Variable: | log_voeux | R-squared: | 0.0203 |
+| Estimator: | PanelOLS | R-squared (Between): | 0.3231 |
+| No. Observations: | 52526 | R-squared (Within): | 0.0164 |
+| Date: | Sat, Jan 02 2027 | R-squared (Overall): | 0.3227 |
+| Time: | 02:20:00 | Log-likelihood | 4886.8 |
+| Cov. Estimator: | Clustered | | |
+| | | F-statistic: | 392.93 |
+| Entities: | 14688 | P-value | 0.0000 |
+| Avg Obs: | 3.5761 | Distribution: | F(2,37833) |
+| Min Obs: | 1.0000 | | |
+| Max Obs: | 4.0000 | F-statistic (robust): | 99.408 |
+| | | P-value | 0.0000 |
+| Time periods: | 4 | Distribution: | F(2,37833) |
+| Avg Obs: | 1.313e+04 | | |
+| Min Obs: | 1.27e+04 | | |
+| Max Obs: | 1.351e+04 | | |
  
 Le R² le plus pertinent pour moi est celui de 0,0203 : une fois les différences entre formations et entre années retirées, les variables explicatives expliquent environ 2 % de la variation restante de `log(vœux)`.
  
 Le test de poolabilité rejette l’hypothèse d’absence d’effets fixes : ils sont conjointement significatifs.
- 
+F-test for Poolability: 28.680
+P-value: 0.0000
+Distribution: F(14690,37833)
+
 ## Limites
  
 - Mon modèle mesure une association entre `log(vœux)`, `log(capacité)` et le taux d’accès en n-1, avec effets fixes. On ne peut donc pas conclure à une relation causale.
-- **Retour à la moyenne :** une forte demande en n-1 fait baisser le taux d’accès de n-1, puis la demande peut retomber en n. Cela produit un coefficient positif même si les candidats ne réagissent pas au taux d’accès.
+- Une forte demande en n-1 fait baisser le taux d’accès de n-1, puis la demande peut retomber en n. Cela produit un coefficient positif même si les candidats ne réagissent pas au taux d’accès.
 - Des variables omises qui changent dans le temps (réputation, changements de l’offre locale, etc.) peuvent biaiser les coefficients.
 - Les données viennent du site du ministère, que je considère comme une source sûre, mais je ne les ai pas collectées moi-même.
  
