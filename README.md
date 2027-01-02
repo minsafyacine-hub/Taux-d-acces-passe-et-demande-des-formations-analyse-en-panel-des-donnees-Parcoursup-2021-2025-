@@ -75,7 +75,7 @@ Je retire les lignes sans `tx_acces1` et nomme ce sous-ensemble `panel` : il con
  
 Je calcule pour chaque formation l’écart-type de son taux d’accès au fil des années. Sur 14 708 formations, cet écart-type vaut en moyenne 9,51 points (dispersion entre formations : 7,45).
  
-![Distribution de l’écart-type intra-formation du taux d’accès](variation_intra.png)
+![Distribution de l’écart-type intra-formation du taux d’accès](Figure_1.png)
  
 La distribution est asymétrique à droite : pour la plupart des formations, le taux d’accès varie modérément d’une année à l’autre, et une minorité affiche de fortes variations. Environ 1 600 formations ont un écart-type proche de 0, et quelques dizaines dépassent 35 points.
  
